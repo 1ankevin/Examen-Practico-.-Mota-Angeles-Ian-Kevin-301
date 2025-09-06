@@ -1,0 +1,22 @@
+        program ValorPalabra
+        implicit none
+        character(len=100) :: palabra
+        integer :: i, valor, lenCad
+        integer :: ascii
+
+        do
+        print *, "Ingrese una palabra:"
+        read *, palabra
+        lenCad = len_trim(palabra)
+        valor = 0
+
+        do i = 1, lenCad
+            ascii = iachar(palabra(i:i))
+            ! Si es letra mayúscula
+            if (ascii >= iachar('A') .and. ascii <= iachar('Z')) then
+                valor = valor + ascii - iachar('A') + 1
+            ! Si es letra minúscula
+            else if (ascii >= iachar('a') .and. ascii <= iachar('z')) then
+                valor = valor
+
+
